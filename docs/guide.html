@@ -243,7 +243,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <div class="wrap">
     <h1>사용 설명서</h1>
     <p>사무실을 더 잘 쓰는 법</p>
-    <p class="ver">v3.35.0 기준</p>
+    <p class="ver">v3.62.0 기준</p>
   </div>
 </div>
 
@@ -286,8 +286,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <div class="blk">
         <div class="h3">하루 시작과 끝</div>
         <ul class="can">
-          <li>맨 위 <span class="kbd">Clock in</span> 을 누르면 출근, 다시 누르면 퇴근</li>
-          <li>내 Claude Code · Codex 세션은 알아서 책상에 앉아요</li>
+          <li>맨 위 <span class="kbd">출근</span> 을 누르면 출근, 다시 누르면 퇴근</li>
+          <li>내 Claude Code · Codex · Cursor · Gemini 세션은 알아서 책상에 앉아요</li>
           <li>창을 닫아도 메뉴바에 남아 있고, 완전히 끄려면 <span class="kbd">⌘Q</span></li>
         </ul>
       </div>
@@ -325,10 +325,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <div class="blk">
         <div class="h3">지난 세션 · 숨기기</div>
         <ul class="can">
-          <li><span class="kbd">Sessions</span> → 지난 세션: 끝난 세션을 검색하고 ★ 로 보관, 그대로 이어서 하기</li>
+          <li><span class="kbd">세션</span> → 지난 세션: 끝난 세션을 검색하고 ★ 로 보관, 그대로 이어서 하기</li>
           <li>개인 용무 세션은 책상 우클릭 → <b>이 자리 숨기기</b> (팀에도 안 보여요)</li>
           <li>다시 보이게 하려면 설정 → 화면 → 숨긴 자리</li>
-          <li><span class="kbd">People</span> 을 누르면 사람마다 한 줄로 책상을 늘어놓고 봐요</li>
+          <li><span class="kbd">사람별</span> 을 누르면 사람마다 한 줄로 책상을 늘어놓고 봐요</li>
           <li>ChatGPT 맥 앱 · 브라우저도 책상으로 (설정에서 켜기)</li>
         </ul>
       </div>
@@ -338,9 +338,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
           <ul class="can">
             <li>상점에서 산 소품을 끌어서 책상 위 원하는 자리에</li>
             <li>장패드를 고르고, 상점의 큰 장패드면 소품을 더 많이</li>
-            <li>책상에 안 올린 소품 · 훈장 · 스티커는 <span class="kbd">Items</span> 서랍에, 서랍 아래 상점 버튼</li>
+            <li>책상에 안 올린 소품 · 훈장 · 스티커는 <span class="kbd">서랍</span> 서랍에, 서랍 아래 상점 버튼</li>
             <li>스티키 노트를 붙이면 내 책상에 메모 목록</li>
-            <li><span class="kbd">Status</span> 로 내 캐릭터 머리 위에 한마디, 오늘 컨디션 얼굴</li>
+            <li><span class="kbd">상태말</span> 로 내 캐릭터 머리 위에 한마디, 오늘 컨디션 얼굴</li>
             <li>자리를 비울 땐 출입구 발판을 눌러 외출 표시</li>
           </ul>
         </div>
@@ -359,8 +359,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <div>
           <div class="h3">같이 일하기</div>
           <ul class="can">
-            <li><span class="kbd">Chat</span> 으로 1:1 대화, 회의실 · 탕비실로 부르기</li>
+            <li><span class="kbd">대화</span> 으로 1:1 대화, 회의실 · 탕비실로 부르기</li>
             <li>공개 · 비공개 채널, 파일 올리기, 말풍선에 이모지 리액션</li>
+            <li>글에 답글 달기, @ 로 부르기, 내가 쓴 글 고치기 · 지우기</li>
+            <li>⧉ 를 누르면 채팅 · 캘린더를 큰 창으로</li>
             <li>동료 책상에 칭찬 스티커 붙이기</li>
             <li>팀이 여럿이면 방이 나뉘고, 설정에서 우리 팀 방만 보기</li>
             <li>맨 위 한 줄로 누가 출근 · 퇴근했는지</li>
@@ -381,18 +383,20 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <div>
           <div class="h3">팀 캘린더</div>
           <ul class="can">
-            <li>벽 일력을 누르면 이번 주 · 이번 달 팀 일정</li>
+            <li>벽 일력을 누르면 일 · 주 · 달로 보는 팀 일정</li>
+            <li>시간표에서 끌어 옮기고, 참석 · 미정 · 불참으로 답하기</li>
+            <li>반복 일정은 이번만 · 이번부터 · 전부 가운데 골라 고치기</li>
             <li>방장이 연결하면 구글 · 노션 일정도 같이</li>
             <li>시작 10분 전 알림</li>
           </ul>
         </div>
-        <div class="mon fit shot"><img class="zoom" src="img/calendar.png" alt="팀 캘린더 이번 주 보기" loading="lazy"></div>
+        <div class="mon fit shot"><img class="zoom" style="image-rendering:auto" src="img/calendar.png" data-en="img/calendar-en.png" alt="시간표로 보는 이번 주 팀 캘린더" loading="lazy"></div>
       </div>
       <div class="blk two">
         <div>
           <div class="h3">근무 기록</div>
           <ul class="can">
-            <li><span class="kbd">Log</span>: 사람별 출퇴근 · 작업 시간을 날짜별로</li>
+            <li><span class="kbd">기록</span>: 사람별 출퇴근 · 작업 시간을 날짜별로</li>
             <li>퇴근할 때 남긴 쪽지와 그날 한 일도 함께 (회의 · 노션 티켓 · 끝낸 메모)</li>
             <li>출근 시간을 정해 두면 늦은 날 책상에 빨간 벌금 딱지</li>
             <li>딱지를 눌러 내기 전엔 상점 · 아케이드 · 크레인을 못 써요</li>
@@ -400,10 +404,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
           </ul>
         </div>
         <div>
-          <div class="h3">Figma · Notion</div>
+          <div class="h3">Figma · Notion · Jira</div>
           <ul class="can">
             <li>Figma 앱에서 작업 중이면 옆에 Figma 책상이 생겨요</li>
-            <li>방장이 Notion 보드를 연결하면 진행 중 티켓이 책상 위에</li>
+            <li>방장이 Notion 보드나 Jira를 연결하면 진행 중 티켓이 책상 위에</li>
           </ul>
         </div>
       </div>
@@ -419,19 +423,58 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
           <div class="h3">화상 · 음성</div>
           <ul class="can">
             <li>화면 공유, 마이크 · 스피커 고르기</li>
-            <li>말하는 사람의 채팅은 자막으로</li>
-            <li><b>받아 적기</b>를 켜면 말을 글로 남기고, 끝나면 내 Claude Code · Codex 가 요약</li>
+            <li>카메라를 끄면 내 캐릭터가 대신 앉아요</li>
+            <li>✋ 손들기, 😀 반응은 화면 위로 날아가요</li>
+            <li><span class="kbd">•••</span> 에서 출근한 사람 부르기, 채팅 회의로 바꾸기, 게스트 링크</li>
             <li>앱 없는 사람은 게스트 링크로 브라우저에서 참여</li>
-            <li>📋 안건 목록을 적고 하나씩 끝내기, 🎲 로 한 명 · 순서 뽑기</li>
-            <li>캘린더에서 회의실 일정으로 잡으면 미리 팻말, 일정 제목이 주제로</li>
           </ul>
         </div>
+        <div>
+          <div class="h3">화면 공유</div>
+          <ul class="can">
+            <li>공유 화면은 옆이나 아래에, 경계를 끌어 화상 칸 크게</li>
+            <li>발표하는 사람이 채팅에 쓴 말은 화면 아래 자막으로</li>
+          </ul>
+        </div>
+      </div>
+      <div class="blk"><div class="mon"><img class="zoom" src="img/14.png" alt="공유 화면 위에 투표 카드와 발표자 자막" loading="lazy"></div></div>
+      <div class="blk two">
+        <div>
+          <div class="h3">안건 · 뽑기 · 투표</div>
+          <ul class="can">
+            <li>📋 안건 목록을 적고 하나씩 끝내기, 🎲 로 한 명 · 순서 뽑기</li>
+            <li>캘린더에서 회의실 일정으로 잡으면 미리 팻말, 일정 제목이 주제로</li>
+            <li>🗳 O X나 항목 투표, 공유 화면 위 카드로 바로 고르기</li>
+            <li>무기명 투표도, 결과는 회의 기록에</li>
+          </ul>
+        </div>
+        <div>
+          <div class="h3">받아 적기</div>
+          <ul class="can">
+            <li><b>받아 적기</b>를 켜면 말을 글로 남기고, 끝나면 내 Claude Code · Codex 가 요약</li>
+            <li>여럿이 같이 쓰는 회의실 마이크도</li>
+            <li>요약과 전체 대화는 회의 기록에, 목소리는 남기지 않아요</li>
+          </ul>
+        </div>
+      </div>
+      <div class="blk two">
+        <div><div class="mon"><img class="zoom" src="img/15.png" alt="안건 목록과 뽑은 발표 순서" loading="lazy"></div></div>
+        <div><div class="mon"><img class="zoom" src="img/16.png" alt="회의 말을 받아 적는 칸" loading="lazy"></div></div>
+      </div>
+      <div class="blk two">
         <div>
           <div class="h3">보드 · 플래닝 포커</div>
           <ul class="can">
             <li>포스트잇으로 아이디어 모으고 끌어서 묶기, 사진도 붙이기</li>
+            <li>📌 다 쓴 보드는 그림 그대로 사무실 게시판에</li>
             <li>플래닝 포커: 각자 카드를 고르고 한꺼번에 공개</li>
+          </ul>
+        </div>
+        <div>
+          <div class="h3">회의 기록</div>
+          <ul class="can">
             <li>회의 주제 · 참가자 · 안건 · 정한 점수는 회의 기록에</li>
+            <li>투표 결과와 받아 적기 요약도 같이</li>
           </ul>
         </div>
       </div>
@@ -446,7 +489,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
           <div class="h3" style="--c:#e2574c">아케이드</div>
           <ul class="can">
             <li>코인 하나로 한 판, 둘이 같이 하는 게임도</li>
-            <li>게임마다 사무실 순위표</li>
+            <li>게임마다 사무실 순위표, 분기마다 새 시즌</li>
           </ul>
         </div>
         <div class="mon fit shot sm"><img class="zoom" src="img/07.png" alt="아케이드" loading="lazy"></div>
@@ -494,7 +537,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         </div>
         <div id="medals"></div>
         <ul class="can">
-          <li>받은 업적은 <span class="kbd">Items</span> 서랍에, 같은 업적은 숫자로 쌓여요</li>
+          <li>받은 업적은 <span class="kbd">서랍</span> 서랍에, 같은 업적은 숫자로 쌓여요</li>
           <li>방장은 사무실 업적 현황을 한눈에</li>
         </ul>
       </div>
@@ -511,6 +554,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
             <li>아케이드 한 판 · 크레인</li>
             <li>상점의 소품과 특별 소품</li>
             <li>사무실 금고에 모아 회의실 · 탕비실 · 게시판 열기</li>
+            <li>다 같이 모아 바닥 · 벽 리모델링</li>
             <li>다 연 금고는 벌금통: 벌금 · 기부가 모이고 방장이 보너스로</li>
           </ul>
         </div>
@@ -527,7 +571,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <!-- 설정 -->
     <div class="gp" id="p-settings" hidden>
       <div class="h2">설정</div>
-      <p class="lead">맨 위 <span class="kbd">Settings</span>. 바꾸면 바로 반영돼요.</p>
+      <p class="lead">맨 위 <span class="kbd">설정</span>. 바꾸면 바로 반영돼요.</p>
       <div class="blk two">
         <div>
           <div class="h3">화면</div>
@@ -549,8 +593,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       </div>
       <div class="blk two">
         <div>
-          <div class="h3">앱</div>
+          <div class="h3">나 · 연동 · 앱</div>
           <ul class="can">
+            <li>나: 이름 · 시간대 · 내 캐릭터</li>
+            <li>연동: AI 도구 · Figma · 노션 · Jira · 구글 캘린더</li>
+            <li>화면 언어: 한국어 · English</li>
             <li>맥 로그인하면 자동으로 열기</li>
             <li>메뉴바 아이콘 켜고 끄기</li>
             <li>새 버전 알림 · 피드백 보내기</li>

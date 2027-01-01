@@ -110,6 +110,10 @@
     "로그인하면 기다리지 않고 바로 내 사무실": "Sign in and your office is ready, no waiting",
     "세션 현황 · 근무 기록은 내 맥에만": "Session status and work logs stay on your Mac",
     "회의실 · 휴게공간도 혼자 쓰는 크기로": "A meeting room and break area sized for one",
+    // 방침·약관·문의처 (homepage-legal/build.js)
+    '개인정보 처리방침': 'Privacy Policy', '이용 약관': 'Terms of Use', '문의처': 'Contact',
+    '폴더 이름 · 브랜치 · 컴퓨터 이름': 'Folder name, branch, computer name',
+    '작업 상태 · 도구 · 파일 이름 · 검색어 · 명령 앞부분': 'Work state, tools, file names, search terms, start of commands',
     // 사용 설명서 (guide.html)
     '사용 설명서': 'User guide', 'Guide': 'Guide',
     '사무실을 더 잘 쓰는 법': 'Getting more out of your office',

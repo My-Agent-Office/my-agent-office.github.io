@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>개인정보 처리방침 · My Agent Office</title>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="description" content="My Agent Office 개인정보 처리방침. 어떤 정보를 어디에 얼마나 두는지.">
+<style>
+
+
+@font-face{font-family:Galmuri11;src:url(fonts/Galmuri11.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Galmuri11;font-weight:700;src:url(fonts/Galmuri11-Bold.woff2) format("woff2");font-display:swap}
+:root{
+  color-scheme:dark;
+  /* 앱 색 */
+  --bg:#15171f; --panel:#1d202a; --line:#2b2f3c; --text:#dfe3ec; --muted:#838c9e;
+  --work:#3fd0a0; --wait:#e8c45c; --idle:#7f8ca0; --stall:#d05a4a;
+  --cap:#5c5466; --capLit:#7d7494; --face:#4a4256; --faceLit:#6a617e; --foot:#2b2735;
+  --pane:#93c6e4; --paneLit:#c8e6f5;
+  --px:3px;
+  --font: Galmuri11, ui-monospace, "SF Mono", Menlo, monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 var(--font);-webkit-font-smoothing:none}
+img,canvas{display:block;image-rendering:pixelated}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+
+/* 앱 머리말 */
+.hdr{position:sticky;top:0;z-index:20;background:var(--panel);border-bottom:2px solid var(--line)}
+.hdr .wrap{display:flex;align-items:center;gap:8px;height:52px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;margin-right:auto;white-space:nowrap}
+.brand img{width:32px;height:32px;image-rendering:pixelated;flex:none}
+.hb{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 10px;border:2px solid var(--line);background:var(--bg);color:var(--text);font:13px var(--font);white-space:nowrap}
+.hb:hover{border-color:var(--muted)}
+.hb svg{width:12px;height:12px;shape-rendering:crispEdges}
+.hb.go{background:var(--work);border-color:var(--work);color:#15171f;font-weight:700}
+@media (max-width:720px){.hb .t{display:none}.hb.go .t{display:inline}.brand{font-size:14px}}@media (max-width:420px){.hb:not(.go):not(.lang){display:none}}
+.hb.lang{cursor:pointer;min-width:44px;justify-content:center}
+
+/* 픽셀 버튼 */
+.btn{display:inline-block;position:relative;font:700 18px var(--font);padding:14px 26px;background:var(--work);color:#15171f;
+  box-shadow:0 -4px 0 0 #1d6f58 inset, 0 0 0 4px #15171f, 0 6px 0 4px #0b0c11;margin:4px}
+.btn:hover{background:#5fe0b6}
+.btn:active{transform:translateY(3px);box-shadow:0 -2px 0 0 #1d6f58 inset,0 0 0 4px #15171f,0 3px 0 4px #0b0c11}
+
+/* 첫 화면: 바깥 하늘 + 간판 */
+.hero{padding:56px 0 0;background:linear-gradient(#11131b,var(--bg))}
+.sign{text-align:center;padding:0 0 36px}
+.sign .tag{display:inline-flex;gap:8px;align-items:center;font-size:13px;color:var(--muted)}
+.sign .tag b{width:8px;height:8px;background:var(--work)}
+.sign h1{font-size:clamp(30px,5.8vw,58px);line-height:1.3;margin:14px 0 14px;font-weight:700;letter-spacing:0;text-shadow:4px 4px 0 #000}
+.sign h1 em{font-style:normal;color:var(--work)}
+.sign p{color:var(--muted);margin:0 auto 26px;max-width:620px;font-size:16px}
+.sign .req{display:block;margin-top:12px;font-size:12px;color:var(--muted)}
+.office-wrap{display:flex;justify-content:center;overflow:hidden;max-width:1180px;margin:0 auto}
+.office-wrap video{display:block;width:100%;max-width:1118px;height:auto;image-rendering:pixelated}
+.legend{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 20px;padding:14px 0 0;font-size:12px;color:var(--muted)}
+.legend span::before{content:"";display:inline-block;width:8px;height:8px;margin-right:6px;background:var(--c)}
+
+/* 방: 위 벽 + 옆 벽 + 바닥 */
+.room{position:relative;margin:0 auto;max-width:1180px;border-left:calc(var(--px)*4) solid var(--cap);border-right:calc(var(--px)*4) solid var(--cap);
+  box-shadow:calc(var(--px)*-1) 0 0 var(--foot) inset, var(--px) 0 0 var(--foot) inset}
+.room > .wall{height:calc(var(--px)*22);background:
+  linear-gradient(var(--capLit) 0 var(--px), var(--cap) var(--px) calc(var(--px)*13), var(--faceLit) calc(var(--px)*13) calc(var(--px)*14), var(--face) calc(var(--px)*14) calc(100% - var(--px)), var(--foot) calc(100% - var(--px)));
+  position:relative}
+.room > .floor{padding:40px 28px 64px;position:relative}
+.room .label{position:absolute;left:24px;bottom:16px;font:700 22px var(--font);letter-spacing:2px;color:rgba(255,255,255,.18)}
+.carpet{background-color:#5e5347}
+.meet{background-color:#545c4e}
+.pantry{background-color:#6f685c}
+.room.last{border-bottom:calc(var(--px)*4) solid var(--cap)}
+.door{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(var(--px)*-4);width:120px;height:calc(var(--px)*4);background:var(--pane)}
+.exit{position:absolute;left:calc(50% + 70px);bottom:calc(var(--px)*-4);background:#1d6f58;color:#d8ffe9;font:700 14px var(--font);padding:0 8px;height:calc(var(--px)*4);line-height:calc(var(--px)*4)}
+
+/* 벽 위 창문 */
+.windows{position:absolute;inset:calc(var(--px)*3) 0 auto 0;display:flex;justify-content:space-around;pointer-events:none}
+.windows i{width:calc(var(--px)*53);height:calc(var(--px)*8);background:linear-gradient(var(--paneLit) 0 var(--px),var(--pane) var(--px));
+  box-shadow:0 0 0 var(--px) #3a3544;position:relative}
+.windows i::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:var(--px);background:#3a3544}
+@media (max-width:720px){.windows i:nth-child(n+3){display:none}}
+
+/* 이름표 (앱 책상 위 글자) */
+.nm{display:flex;align-items:center;gap:8px;font:700 14px var(--font);letter-spacing:1px;text-transform:uppercase;color:#eef2f8;margin:0 0 10px;text-shadow:2px 2px 0 rgba(0,0,0,.35)}
+.nm::before{content:"";width:8px;height:8px;background:var(--c,var(--work))}
+
+.h2{font:700 clamp(22px,3vw,30px)/1.3 var(--font);margin:0 0 28px;color:#fff;text-shadow:3px 3px 0 rgba(0,0,0,.35)}
+
+/* 스크린샷 = 벽에 건 모니터 */
+.mon{background:#1b1d26;padding:6px;box-shadow:0 0 0 3px #0e0f15, 6px 6px 0 3px rgba(0,0,0,.28)}
+.mon img{width:100%;height:auto;cursor:zoom-in}
+.grid{display:grid;gap:36px 28px}
+.g2{grid-template-columns:1.5fr 1fr}
+.g3{grid-template-columns:repeat(3,1fr)}
+.fit{aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.fit img{width:auto;max-width:100%;max-height:100%}
+@media (max-width:820px){.g2,.g3{grid-template-columns:1fr}}
+
+.strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:end}
+.strip .mon{height:220px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.strip .mon img{width:auto;height:auto;max-width:100%;max-height:100%}
+.floor.small{padding-top:28px;padding-bottom:56px}
+.floor.small .h2{margin-bottom:18px}
+@media (max-width:820px){.strip{grid-template-columns:repeat(2,minmax(0,1fr))}.strip .mon{height:150px}}
+.sts .st p{margin:2px 0 0;font-size:13px;color:#e9e1d3;text-shadow:1px 1px 0 rgba(0,0,0,.4)}
+.sts .st .nm{margin:12px 0 0}
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center;margin-top:64px}
+.feat.rev > :first-child{order:2}
+.feat .fit{aspect-ratio:auto;max-height:420px}
+.feat .fit img{max-height:408px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:center}
+.pair .fit{max-height:300px}.pair .fit img{max-height:288px}
+.h3{font:700 22px var(--font);color:#fff;margin:0 0 14px;text-shadow:2px 2px 0 rgba(0,0,0,.35)}
+.can{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.can li{background:rgba(21,23,31,.82);border:2px solid var(--line);padding:10px 14px;font-size:15px}
+.can li::before{content:"";display:inline-block;width:8px;height:8px;background:var(--work);margin-right:10px;vertical-align:1px}
+@media (max-width:820px){.feat{grid-template-columns:1fr;gap:20px}.feat.rev > :first-child{order:0}}
+.tabs{display:flex;gap:8px;margin:0 0 14px;flex-wrap:wrap}
+.tabs button{font:700 14px var(--font);background:#1b1d26;color:var(--muted);border:2px solid #2b2f3c;padding:6px 14px;cursor:pointer}
+.tabs button[aria-selected=true]{color:#15171f;background:var(--wait);border-color:var(--wait)}
+
+/* 앱 패널 (설정·처음 화면과 같은 모양) */
+.panel{background:var(--panel);border:2px solid var(--line);padding:22px 24px;max-width:720px;margin:0 auto;box-shadow:6px 6px 0 rgba(0,0,0,.3)}
+.panel h3{margin:0 0 14px;font:700 18px var(--font)}
+.seen{display:grid;grid-template-columns:1fr 1fr;gap:10px 28px;font-size:15px}
+.seen .yes::before{content:"✓ ";color:#38c9a2}
+.seen .no{color:var(--muted)}
+.seen .no::before{content:"✕ ";color:#ff7b6b}
+.panel .foot{margin:16px 0 0;font-size:13px;color:var(--muted)}
+@media (max-width:560px){.seen{grid-template-columns:1fr}}
+
+/* 설치하면 끝 */
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:56px auto 0}
+.how div{background:var(--panel);border:2px solid var(--line);padding:16px 18px;box-shadow:6px 6px 0 rgba(0,0,0,.3);font-size:15px}
+.how b{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;background:var(--work);color:#15171f;margin-right:10px;font-weight:700}
+.how-sub{text-align:center;color:var(--muted);font-size:14px;margin:16px 0 0}
+@media (max-width:820px){.how{grid-template-columns:1fr}}
+.fx{max-width:620px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px;align-items:center}
+.fx .mon{padding:4px}
+.fx-cap{margin:12px 0 0;font-size:14px;color:#e9e1d3;text-shadow:1px 1px 0 rgba(0,0,0,.4)}
+.meetg{display:grid;grid-template-columns:1.6fr 1fr;gap:36px;align-items:center}
+@media (max-width:820px){.meetg{grid-template-columns:1fr;gap:20px}}
+
+.grow{display:grid;grid-template-columns:1fr auto 1fr;gap:18px;align-items:center}
+.grow .arrow{font:700 28px var(--font);color:var(--work);text-shadow:2px 2px 0 rgba(0,0,0,.35)}
+.grow-can{max-width:720px;margin:28px auto 0}
+@media (max-width:820px){.grow{grid-template-columns:1fr}.grow .arrow{transform:rotate(90deg);justify-self:center}}
+
+.can[hidden]{display:none}
+.feat.wide{grid-template-columns:1fr;gap:24px}
+.feat.wide .can{grid-template-columns:1fr 1fr}
+@media (max-width:820px){.feat.wide .can{grid-template-columns:1fr}}
+
+/* 포스트잇 */
+.note{display:inline-block;background:#f6e27a;color:#3a3218;padding:14px 18px 16px;font:700 15px var(--font);transform:rotate(-2deg);box-shadow:4px 4px 0 rgba(0,0,0,.3);position:relative}
+.note::before{content:"";position:absolute;top:-6px;left:50%;width:12px;height:12px;margin-left:-6px;background:#e2574c;box-shadow:0 0 0 2px #7a3128 inset}
+.notes{display:flex;justify-content:center;margin-top:44px}
+
+/* 내려받기 */
+.dl{text-align:center}
+.steps{list-style:none;padding:0;margin:30px auto 0;max-width:640px;text-align:left;display:grid;gap:10px}
+.steps li{display:grid;grid-template-columns:28px 1fr;gap:12px;background:var(--panel);border:2px solid var(--line);padding:12px 14px;font-size:14px}
+.steps li b.n{width:24px;height:24px;display:grid;place-items:center;background:#38c9a2;color:#15171f}
+code{font-family:var(--font);background:var(--bg);border:2px solid var(--line);padding:1px 6px;word-break:break-all}
+
+footer{padding:36px 0 48px;color:var(--muted);font-size:12px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+#lb{position:fixed;inset:0;background:rgba(8,9,13,.94);display:none;align-items:center;justify-content:center;padding:20px;z-index:50;cursor:zoom-out}
+#lb.on{display:flex}
+#lb img{max-width:100%;max-height:100%;width:auto;box-shadow:0 0 0 4px #2b2f3c}
+@media (max-width:600px){:root{--px:2px}.room>.floor{padding:28px 14px 56px}}
+
+
+/* 방침·약관·문의처 */
+html[lang=en] .ko,html[lang=ko] .en{display:none}
+.lhead{padding:40px 0 30px;background:linear-gradient(#11131b,var(--bg));text-align:center}
+.lhead h1{font-size:clamp(26px,4.4vw,40px);line-height:1.3;margin:0 0 20px;text-shadow:4px 4px 0 #000}
+.lnav{display:flex;justify-content:center;flex-wrap:wrap;gap:8px}
+.lnav a{font:700 14px var(--font);background:#1b1d26;color:var(--muted);border:2px solid var(--line);padding:6px 14px}
+.lnav a:hover{color:var(--text)}
+.lnav a[aria-current]{color:#15171f;background:var(--wait);border-color:var(--wait)}
+.legal{max-width:860px;margin:0 auto;background:var(--panel);border:2px solid var(--line);padding:28px 32px 36px;box-shadow:6px 6px 0 rgba(0,0,0,.3);font-size:15px;line-height:1.85;word-break:keep-all;overflow-wrap:anywhere}
+.legal h2{font:700 19px/1.5 var(--font);color:#fff;margin:40px 0 12px}
+.legal h3{font:700 16px/1.5 var(--font);color:#fff;margin:28px 0 10px}
+.legal p{margin:0 0 12px}
+.legal ul{margin:0 0 14px;padding:0;list-style:none;display:grid;gap:8px}
+.legal li{padding-left:20px;position:relative}
+.legal li::before{content:"";position:absolute;left:2px;top:.62em;width:8px;height:8px;background:var(--work)}
+.legal b{color:#fff}
+.legal a{color:#7fc4ff;text-decoration:underline;text-underline-offset:3px}
+.legal code{white-space:nowrap}
+.legal mark{background:#f6e27a;color:#3a3218;padding:0 3px}
+.legal .tw{margin:0 0 16px}
+.legal table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.7}
+.legal th,.legal td{border:2px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+.legal th{background:#15171f;color:var(--muted);font-weight:700;white-space:nowrap}
+.legal td:first-child{color:#fff;min-width:110px}
+footer a:hover{color:var(--text)}
+@media (max-width:640px){
+  .legal{padding:20px 16px 26px}
+  .legal thead{display:none}
+  .legal table,.legal tbody,.legal tr,.legal td{display:block}
+  .legal tr{border:2px solid var(--line);margin:0 0 10px;padding:8px 12px}
+  .legal td{border:0;padding:2px 0}
+  .legal td:first-child{font-weight:700}
+  .legal td:nth-child(n+2)::before{content:attr(data-h) ": ";color:var(--muted)}
+}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="favicon-32.png" alt="" width="32" height="32">My Agent Office</a>
+    <a class="hb" href="index.html"><svg viewBox="0 0 9 9"><path fill="currentColor" d="M4 0h1v1H4zM3 1h3v1H3zM2 2h5v1H2zM1 3h7v1H1zM0 4h9v1H0zM1 5h7v4H1z"/></svg><span class="t">Home</span></a>
+    <button class="hb lang" id="lang" type="button" aria-label="View in English">EN</button>
+    <a class="hb go" href="index.html#download"><svg viewBox="0 0 9 9"><path fill="currentColor" d="M4 0h1v5H4zM2 3h1v1H2zM6 3h1v1H6zM3 4h1v1H3zM5 4h1v1H5zM0 7h9v2H0z"/></svg><span class="t">Download</span></a>
+  </div>
+</header>
+
+<main>
+<div class="lhead">
+  <div class="wrap">
+    <h1><span class="ko">개인정보 처리방침</span><span class="en" lang="en">Privacy Policy</span></h1>
+    <nav class="lnav">
+      <a href="privacy.html" aria-current="page"><span class="ko">개인정보 처리방침</span><span class="en" lang="en">Privacy Policy</span></a>
+      <a href="terms.html"><span class="ko">이용 약관</span><span class="en" lang="en">Terms of Use</span></a>
+      <a href="contact.html"><span class="ko">문의처</span><span class="en" lang="en">Contact</span></a>
+    </nav>
+  </div>
+</div>
+<section class="room last">
+  <div class="wall"><div class="windows"><i></i><i></i><i></i><i></i></div></div>
+  <div class="floor carpet" id="gfloor">
+    <article class="legal">
+      <div class="ko"><p>시행일: 2027년 1월 2일</p><p>My Agent Office(이하 ‘서비스’)는 홍예성(이하 ‘운영자’)이 운영합니다. 이 방침은 맥·Windows 앱, 웹 버전, 홈페이지에서 어떤 정보를 어디에 얼마나 두는지 설명합니다.</p><h2>한눈에 보기</h2><ul><li>코드 파일의 내용, AI와 나눈 대화 전문, 내 화면은 운영자 서버에 자동으로 올리지 않습니다.</li><li>팀 사무실에서는 폴더 이름, 작업 상태, 세션 제목 같은 현황이 같은 사무실 사람에게 보입니다.</li><li>채팅, 게시판, 근무 기록, 작업량, 코인은 서버에 저장됩니다.</li><li>회의 영상과 소리는 저장하지 않습니다.</li><li>개인정보를 팔거나 광고에 쓰지 않습니다.</li></ul><h2>1. 처리하는 정보와 목적</h2><div class="tw"><table><thead><tr><th>구분</th><th>항목</th><th>목적</th></tr></thead><tbody><tr><td data-h="구분">로그인</td><td data-h="항목">GitHub 또는 Google 계정의 이메일, 이름, 프로필 사진 주소, 계정 식별 번호, GitHub 아이디</td><td data-h="목적">본인 확인, 사무실 참가</td></tr><tr><td data-h="구분">프로필</td><td data-h="항목">사무실에서 쓰는 이름, 캐릭터, 시간대, 나라</td><td data-h="목적">사무실에 표시</td></tr><tr><td data-h="구분">작업 현황</td><td data-h="항목">컴퓨터 이름, 앱 버전, 폴더·브랜치 이름, PR 정보, 세션 제목, 상태, 쓰는 도구, 파일 이름, 저장소 안 파일 경로, 로컬 페이지 주소, 실행 중인 명령의 앞부분이나 검색어, 자리 비움 시각, 상태말, 기분</td><td data-h="목적">팀원에게 현황 표시</td></tr><tr><td data-h="구분">근무 기록</td><td data-h="항목">출퇴근 시각, 앱을 켠 시간과 작업한 시간, 세션 수, 외출 상태, 지각 여부</td><td data-h="목적">근무 기록과 통계</td></tr><tr><td data-h="구분">작업량</td><td data-h="항목">날짜별 토큰 수, 티켓 번호·제목·주소, 작업 분야별 시간, Figma 작업 시간</td><td data-h="목적">작업량 통계</td></tr><tr><td data-h="구분">대화와 게시물</td><td data-h="항목">채팅 글, 파일, 게시판 글·사진·투표·댓글, 팀 목표와 체크한 사람·시각, 캘린더 일정</td><td data-h="목적">팀 협업</td></tr><tr><td data-h="구분">상장과 시말서</td><td data-h="항목">주고받은 사람, 제목과 내용, 요청 이유, 답한 글, 시각, 확인 상태</td><td data-h="목적">사무실 기록</td></tr><tr><td data-h="구분">대략적인 위치</td><td data-h="항목">맥에서 위치를 허락한 경우 약 1km 단위로 줄인 좌표와 동네 이름. 운영자 서버에 저장하지 않고 팀에도 보내지 않음</td><td data-h="목적">창밖 날씨 표시</td></tr><tr><td data-h="구분">회의</td><td data-h="항목">참가자, 시작·끝 시각, 주제, 안건, 투표, 보드, 받아 적은 글과 요약</td><td data-h="목적">회의 기록</td></tr><tr><td data-h="구분">사무실 활동</td><td data-h="항목">코인, 산 물건, 게임 기록, 업적, 활동 기록</td><td data-h="목적">게임 요소, 기기 변경 때 복원</td></tr><tr><td data-h="구분">외부 연동</td><td data-h="항목">방장이 넣은 Notion·Jira 접근 토큰과 Jira 이메일, 가져온 티켓, 캘린더 주소</td><td data-h="목적">연동 화면 표시</td></tr><tr><td data-h="구분">결제</td><td data-h="항목">사무실 번호, 상품, 수량, 금액, 통화, 상태, 결제 번호</td><td data-h="목적">유료 기능 적용, 결제 확인</td></tr><tr><td data-h="구분">문의</td><td data-h="항목">피드백 글, 이름, GitHub 아이디, 앱·운영체제 버전, 시간대, 나라, 쓰는 도구, 선택하면 사무실 이름과 인원</td><td data-h="목적">문의 답변</td></tr><tr><td data-h="구분">홈페이지 방문</td><td data-h="항목">방문 횟수, 들어온 사이트 이름</td><td data-h="목적">방문 통계</td></tr></tbody></table></div><p>카드 번호는 결제 대행사 Stripe가 직접 받으며 운영자 서버에 저장하지 않습니다. 앱은 이 정보를 이용자의 입력, 로그인한 계정, 이용자 컴퓨터의 AI 도구 기록, 연결한 외부 서비스에서 얻습니다.</p><p>명령과 검색어는 짧게 자르고 비밀번호나 키로 보이는 부분을 가립니다. 모든 경우를 가려 준다고 보장할 수는 없습니다.</p><h2>2. 누가 볼 수 있나</h2><div class="tw"><table><thead><tr><th>정보</th><th>볼 수 있는 사람</th></tr></thead><tbody><tr><td data-h="정보">작업 현황, 게시판, 전체 채팅, 공개 채널, 캘린더, 회의 기록, 상장</td><td data-h="볼 수 있는 사람">같은 사무실 사람</td></tr><tr><td data-h="정보">시말서</td><td data-h="볼 수 있는 사람">방장과 쓰는 사람</td></tr><tr><td data-h="정보">사람 목록과 작업 현황</td><td data-h="볼 수 있는 사람">초대 링크로 참가를 시작한 사람도 가능</td></tr><tr><td data-h="정보">근무 기록</td><td data-h="볼 수 있는 사람">앱에서는 본인과 방장, 방장이 공개하면 참가자. 서버 권한으로는 같은 사무실 사람이 읽을 수 있음</td></tr><tr><td data-h="정보">작업량</td><td data-h="볼 수 있는 사람">본인과 방장, 방장이 공개하면 참가자</td></tr><tr><td data-h="정보">로그인 이메일</td><td data-h="볼 수 있는 사람">본인과 방장</td></tr><tr><td data-h="정보">1:1 대화</td><td data-h="볼 수 있는 사람">대화한 두 사람</td></tr><tr><td data-h="정보">비공개 채널</td><td data-h="볼 수 있는 사람">그 채널에 들어간 사람</td></tr><tr><td data-h="정보">Notion·Jira 접근 토큰</td><td data-h="볼 수 있는 사람">화면에는 보이지 않지만, 서버 권한으로는 같은 사무실 사람이 읽을 수 있음</td></tr><tr><td data-h="정보">저장한 회의 보드</td><td data-h="볼 수 있는 사람">처음에는 링크를 아는 누구나. ‘팀원만’으로 바꿀 수 있음</td></tr><tr><td data-h="정보">내 백업과 활동 기록</td><td data-h="볼 수 있는 사람">본인</td></tr></tbody></table></div><p><b>운영자의 접근:</b> 서비스를 관리하는 운영자 계정은 위 정보 가운데 서버에 있는 것을 읽을 수 있습니다. 1:1 대화도 포함됩니다. 장애 해결, 문의 처리, 부정 이용 확인, 법에 따른 요청에 필요한 때에만 봅니다.</p><p>세션 제목은 설정에서 팀에 보이지 않게 끌 수 있습니다. 특정 폴더의 자리를 숨기면 그 세션은 팀 현황에 올라가지 않습니다.</p><p>1인 사무실에서는 실시간 작업 현황을 서버에 올리지 않습니다. 이름, GitHub 아이디, 게시판 글, 작업량과 백업은 저장합니다. 백업에는 근무 기록, 코인, 활동 기록이 들어갑니다.</p><h2>3. 내 컴퓨터에만 두는 정보</h2><p>지난 세션 목록과 요약은 내 컴퓨터에만 저장합니다. 로그인 토큰과 Figma 접근 키도 내 컴퓨터의 설정 파일에 저장합니다. 로그인 토큰은 로그인할 때 GitHub 또는 Google에, Figma 키는 Figma에 보내 확인합니다.</p><p>앱은 내 컴퓨터에 설치된 Claude Code나 Codex를 불러 회의를 요약하고, Claude Code로 세션 제목을 짓습니다. 이때 받아 적은 글이나 요청의 앞부분이 이용자 본인의 Anthropic 또는 OpenAI 계정으로 전송됩니다. 그 처리는 해당 회사의 약관을 따릅니다.</p><h2>4. 보관 기간과 삭제</h2><div class="tw"><table><thead><tr><th>정보</th><th>보관 기간</th></tr></thead><tbody><tr><td data-h="정보">채팅과 파일</td><td data-h="보관 기간">7일이 지나면 화면에서 사라집니다. 그 뒤 누군가 대화를 열 때 서버에서 지워집니다</td></tr><tr><td data-h="정보">보관 기능이 켜진 유료 사무실의 채팅과 파일</td><td data-h="보관 기간">직접 지우거나 삭제를 요청할 때까지</td></tr><tr><td data-h="정보">체크한 팀 목표</td><td data-h="보관 기간">최근 300개</td></tr><tr><td data-h="정보">상장과 시말서</td><td data-h="보관 기간">방장이 지우거나 삭제를 요청할 때까지</td></tr><tr><td data-h="정보">근무 기록</td><td data-h="보관 기간">서버에 최근 31일. 유료 보관 사무실은 그 이전 요약도 보관</td></tr><tr><td data-h="정보">활동 기록</td><td data-h="보관 기간">14일, 최대 1,000건</td></tr><tr><td data-h="정보">게시판 글</td><td data-h="보관 기간">직접 지울 때까지, 한 사람당 최대 100개. 넘으면 오래된 글부터 삭제</td></tr><tr><td data-h="정보">작업량, 회의 기록, 코인, 업적, 백업, 문의</td><td data-h="보관 기간">삭제를 요청할 때까지</td></tr><tr><td data-h="정보">로그인 계정</td><td data-h="보관 기간">계정 삭제를 요청할 때까지</td></tr><tr><td data-h="정보">결제 내역</td><td data-h="보관 기간">삭제를 요청할 때까지. 법에서 정한 보관 기간이 있으면 그 기간까지</td></tr><tr><td data-h="정보">탕비실 대화, 회의 중 채팅, 회의 영상과 소리</td><td data-h="보관 기간">저장하지 않음</td></tr></tbody></table></div><p>사무실에서 나가면 사람 정보, 현황, 이메일은 지워집니다. 작업량, 근무 기록, 지갑, 백업, 이미 쓴 채팅은 남을 수 있습니다. 앱을 지워도 서버의 정보는 지워지지 않습니다.</p><p><b>모두 지우려면</b> <a href="mailto:hongys.hong@gmail.com">hongys.hong@gmail.com</a>으로 요청해 주세요. 본인 확인 뒤 30일 안에 서버의 계정과 기록을 지우고 결과를 알려드립니다. 법에 따라 남겨야 하는 정보가 있으면 항목과 이유를 함께 알려드립니다.</p><h2>5. 정보를 처리하는 회사와 국외 이전</h2><p>서비스를 제공하려고 아래 회사의 서버를 사용합니다. 정보는 앱을 사용하는 동안 인터넷으로 암호화해 전송합니다.</p><div class="tw"><table><thead><tr><th>회사</th><th>맡기는 일과 정보</th><th>국가</th><th>보관</th></tr></thead><tbody><tr><td data-h="회사">Google LLC (Firebase, Google Cloud)</td><td data-h="맡기는 일과 정보">로그인, 데이터베이스, 파일 저장, 서버 기능. 1번 표에서 서버에 저장하는 정보와 접속 기록</td><td data-h="국가">미국(파일·서버 기능), 데이터베이스는 호주 시드니</td><td data-h="보관">4번 표와 같음</td></tr><tr><td data-h="회사">Stripe</td><td data-h="맡기는 일과 정보">결제. 결제할 때 입력한 정보와 사무실 번호</td><td data-h="국가">미국 등</td><td data-h="보관">Stripe 방침에 따름</td></tr><tr><td data-h="회사">GitHub, Inc.</td><td data-h="맡기는 일과 정보">GitHub 로그인, PR 조회, 앱 업데이트, 홈페이지. 계정 정보와 IP 주소</td><td data-h="국가">미국</td><td data-h="보관">GitHub 방침에 따름</td></tr></tbody></table></div><p>국외 이전은 서비스 계약을 이행하는 데 필요합니다. 원하지 않으면 가입하지 않거나 계정 삭제를 요청할 수 있습니다. 이 경우 로그인과 사무실 기능을 쓸 수 없습니다. 회사 연락처는 <a href="https://policies.google.com/privacy?hl=ko">Google</a>, <a href="https://stripe.com/privacy">Stripe</a>, <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub</a> 방침에서 볼 수 있습니다.</p><h3>기능을 쓸 때 직접 연결되는 곳</h3><div class="tw"><table><thead><tr><th>기능</th><th>연결되는 곳과 전달되는 정보</th></tr></thead><tbody><tr><td data-h="기능">화상 회의</td><td data-h="연결되는 곳과 전달되는 정보">참가자끼리 직접 연결합니다. 연결을 위해 IP 주소가 참가자와 Google·Cloudflare 연결 서버에 전달됩니다</td></tr><tr><td data-h="기능">회의 중계</td><td data-h="연결되는 곳과 전달되는 정보">방장이 설정하면 영상과 소리가 Metered 또는 Cloudflare 중계 서버를 지납니다</td></tr><tr><td data-h="기능">창밖 날씨</td><td data-h="연결되는 곳과 전달되는 정보">Open-Meteo에 시간대에서 고른 도시 이름과 좌표를 보냅니다. 맥에서 위치를 허락하면 약 1km 단위로 줄인 좌표를 대신 쓰고, 동네 이름을 찾으려고 Apple에 위치를 보냅니다. 맥의 시스템 설정에서 언제든 끌 수 있습니다</td></tr><tr><td data-h="기능">회의 받아 적기</td><td data-h="연결되는 곳과 전달되는 정보">맥의 음성 인식을 씁니다. 기기 안에서 처리할 수 없는 언어나 기기에서는 소리가 Apple로 전송될 수 있습니다</td></tr><tr><td data-h="기능">Notion, Jira, Figma, Google 캘린더</td><td data-h="연결되는 곳과 전달되는 정보">연결한 경우에만 해당 서비스에서 정보를 읽습니다</td></tr></tbody></table></div><p>이 밖에는 이용자가 동의했거나 법에서 요구하는 경우가 아니면 개인정보를 제3자에게 제공하지 않습니다.</p><h2>6. 홈페이지와 웹 버전의 저장 기능</h2><p>홈페이지는 광고나 추적 쿠키를 쓰지 않습니다. 하루 방문자를 세려고 마지막 방문 날짜를 브라우저에 저장하고, 언어 선택도 기억합니다. 서버에는 날짜별 숫자와 들어온 사이트 이름만 남깁니다.</p><p>웹 버전은 로그인과 설정을 유지하려고 브라우저 저장소를 씁니다. 브라우저 설정에서 사이트 데이터를 지우면 삭제되며, 웹 버전은 다시 로그인해야 합니다.</p><h2>7. 이용자의 권리</h2><p>언제든 내 정보의 열람, 수정, 삭제, 처리 정지를 요청하고 동의를 거둘 수 있습니다. <a href="mailto:hongys.hong@gmail.com">hongys.hong@gmail.com</a>으로 보내 주세요. 대리인도 위임을 확인할 수 있는 자료와 함께 요청할 수 있습니다.</p><p>다른 사람의 정보가 함께 들어 있으면 그 부분은 빼거나 가리고 제공할 수 있습니다. 요청을 들어드릴 수 없으면 이유를 알려드립니다.</p><h2>8. 어린이</h2><p>만 14세 미만은 서비스를 이용할 수 없습니다. 만 14세 미만의 정보가 저장된 것을 알게 되면 지웁니다.</p><h2>9. 보호 조치</h2><p>전송 구간은 암호화합니다. 서버 규칙으로 사무실 사람만 그 사무실의 정보를 읽게 하고, 앱 설정 파일은 이용자 계정만 읽을 수 있게 저장합니다. 정보 유출을 알게 되면 법에 따라 이용자와 관계 기관에 알립니다.</p><h2>10. 담당자와 불만 처리</h2><ul><li>개인정보 담당자: 홍예성</li><li>이메일: <a href="mailto:hongys.hong@gmail.com">hongys.hong@gmail.com</a></li><li>운영 국가: 호주</li></ul><p>불만을 보내 주시면 30일 안에 조사 결과를 알려드립니다. 해결되지 않으면 한국의 <a href="https://privacy.kisa.or.kr">개인정보침해 신고센터</a>(118)나 호주의 <a href="https://www.oaic.gov.au">OAIC</a> 등 거주지의 기관에 문의할 수 있습니다.</p><h2>11. 방침 변경</h2><p>내용을 바꾸면 시행 7일 전에 홈페이지에 알립니다. 이용자에게 불리하거나 중요한 변경은 30일 전에 알리고, 필요하면 다시 동의를 받습니다.</p></div>
+      <div class="en" lang="en"><p>Effective date: 2 January 2027</p><p>My Agent Office (the “Service”) is run by 홍예성 (the “Operator”). This policy explains what the Mac and Windows apps, the web version and this website keep, where, and for how long.</p><h2>At a glance</h2><ul><li>We do not automatically upload the contents of your code files, your full AI conversations or your screen to our servers.</li><li>In a team office, people in the same office see your status, such as folder names, work state and session titles.</li><li>Chat, board posts, work records, workload and coins are stored on our servers.</li><li>We do not store meeting video or audio.</li><li>We do not sell personal information or use it for advertising.</li></ul><h2>1. What we process and why</h2><div class="tw"><table><thead><tr><th>Type</th><th>Information</th><th>Purpose</th></tr></thead><tbody><tr><td data-h="Type">Sign-in</td><td data-h="Information">Email, name, profile picture address and account ID from your GitHub or Google account, and your GitHub username</td><td data-h="Purpose">Confirming who you are, joining offices</td></tr><tr><td data-h="Type">Profile</td><td data-h="Information">Your name in the office, character, time zone and country</td><td data-h="Purpose">Showing you in the office</td></tr><tr><td data-h="Type">Work status</td><td data-h="Information">Computer name, app version, folder and branch names, pull request details, session titles, state, tools in use, file names, file paths inside the repository, local page addresses, the start of a running command or a search term, time away, status message and mood</td><td data-h="Purpose">Showing your status to teammates</td></tr><tr><td data-h="Type">Work records</td><td data-h="Information">Clock-in and clock-out times, time the app was open and time worked, number of sessions, away status, lateness</td><td data-h="Purpose">Work records and statistics</td></tr><tr><td data-h="Type">Workload</td><td data-h="Information">Tokens per day, ticket numbers, titles and addresses, time per type of work, time in Figma</td><td data-h="Purpose">Workload statistics</td></tr><tr><td data-h="Type">Chat and posts</td><td data-h="Information">Chat messages, files, board posts, photos, polls and comments, team goals with who checked them off and when, calendar events</td><td data-h="Purpose">Working together</td></tr><tr><td data-h="Type">Awards and incident reports</td><td data-h="Information">Who gave, asked for or received them, titles and text, the reason for the request, the answers, times and status</td><td data-h="Purpose">Office records</td></tr><tr><td data-h="Type">Approximate location</td><td data-h="Information">If you allow location access on your Mac, coordinates rounded to about 1 km and the neighborhood name. Not stored on our servers or sent to your team</td><td data-h="Purpose">Showing the weather outside the window</td></tr><tr><td data-h="Type">Meetings</td><td data-h="Information">Participants, start and end times, topic, agenda, votes, boards, transcripts and summaries</td><td data-h="Purpose">Meeting records</td></tr><tr><td data-h="Type">Office activity</td><td data-h="Information">Coins, items bought, game scores, achievements, activity log</td><td data-h="Purpose">Game features, restoring your data on a new device</td></tr><tr><td data-h="Type">Integrations</td><td data-h="Information">Notion and Jira access tokens and Jira email entered by the host, imported tickets, calendar addresses</td><td data-h="Purpose">Showing connected services</td></tr><tr><td data-h="Type">Payments</td><td data-h="Information">Office ID, product, quantity, amount, currency, status, payment ID</td><td data-h="Purpose">Turning on paid features, checking payments</td></tr><tr><td data-h="Type">Support</td><td data-h="Information">Feedback text, name, GitHub username, app and operating system versions, time zone, country, tools in use, and, if you choose, the office name and size</td><td data-h="Purpose">Answering you</td></tr><tr><td data-h="Type">Website visits</td><td data-h="Information">Number of visits, name of the referring site</td><td data-h="Purpose">Visit statistics</td></tr></tbody></table></div><p>Stripe, our payment provider, receives your card number directly. We never store it. The app gets the information above from what you enter, the account you sign in with, the AI tool records on your computer and the services you connect.</p><p>Commands and search terms are cut short, and parts that look like passwords or keys are masked. We cannot guarantee that every case is caught.</p><h2>2. Who can see it</h2><div class="tw"><table><thead><tr><th>Information</th><th>Who can see it</th></tr></thead><tbody><tr><td data-h="Information">Work status, board, office chat, public channels, calendar, meeting records, awards</td><td data-h="Who can see it">People in the same office</td></tr><tr><td data-h="Information">Incident reports</td><td data-h="Who can see it">The host and the person writing it</td></tr><tr><td data-h="Information">Member list and work status</td><td data-h="Who can see it">Also anyone who has started joining with an invite link</td></tr><tr><td data-h="Information">Work records</td><td data-h="Who can see it">In the app, you and the host, and participants if the host shares them. At the server level, people in the same office are able to read them</td></tr><tr><td data-h="Information">Workload</td><td data-h="Who can see it">You and the host, and participants if the host shares it</td></tr><tr><td data-h="Information">Sign-in email</td><td data-h="Who can see it">You and the host</td></tr><tr><td data-h="Information">Direct messages</td><td data-h="Who can see it">The two people in the conversation</td></tr><tr><td data-h="Information">Private channels</td><td data-h="Who can see it">People in that channel</td></tr><tr><td data-h="Information">Notion and Jira access tokens</td><td data-h="Who can see it">Not shown on screen, but at the server level people in the same office are able to read them</td></tr><tr><td data-h="Information">Saved meeting boards</td><td data-h="Who can see it">At first, anyone with the link. You can change this to “Team only”</td></tr><tr><td data-h="Information">Your backup and activity log</td><td data-h="Who can see it">Only you</td></tr></tbody></table></div><p><b>Operator access:</b> the Operator account that runs the Service is able to read any of the above that is on our servers, including direct messages. We look only when needed to fix a fault, answer a request, check for misuse or respond to a legal request.</p><p>You can stop showing session titles to your team in Settings. If you hide the desk for a folder, its sessions are not sent to the team.</p><p>In a solo office, live work status is not uploaded. Your name, GitHub username, board posts, workload and backup are stored. The backup includes work records, coins and the activity log.</p><h2>3. What stays on your computer</h2><p>Your list of past sessions and their summaries is stored only on your computer. Sign-in tokens and your Figma access key are also kept in a settings file on your computer. Sign-in tokens are sent to GitHub or Google when you sign in, and the Figma key is sent to Figma, to check them.</p><p>The app runs the Claude Code or Codex installed on your computer to summarize meetings, and Claude Code to name sessions. The transcript or the start of your request is then sent through your own Anthropic or OpenAI account, under that company’s terms.</p><h2>4. How long we keep it</h2><div class="tw"><table><thead><tr><th>Information</th><th>Kept for</th></tr></thead><tbody><tr><td data-h="Information">Chat and files</td><td data-h="Kept for">After 7 days they disappear from the app. They are deleted from the server the next time someone opens that conversation</td></tr><tr><td data-h="Information">Chat and files in paid offices with storage turned on</td><td data-h="Kept for">Until you delete them or ask us to</td></tr><tr><td data-h="Information">Completed team goals</td><td data-h="Kept for">The latest 300</td></tr><tr><td data-h="Information">Awards and incident reports</td><td data-h="Kept for">Until the host deletes them or you ask us to</td></tr><tr><td data-h="Information">Work records</td><td data-h="Kept for">The last 31 days on the server. Paid offices with storage also keep earlier summaries</td></tr><tr><td data-h="Information">Activity log</td><td data-h="Kept for">14 days, up to 1,000 entries</td></tr><tr><td data-h="Information">Board posts</td><td data-h="Kept for">Until you delete them, up to 100 per person. Beyond that, the oldest are deleted first</td></tr><tr><td data-h="Information">Workload, meeting records, coins, achievements, backups, support messages</td><td data-h="Kept for">Until you ask us to delete them</td></tr><tr><td data-h="Information">Sign-in account</td><td data-h="Kept for">Until you ask us to delete it</td></tr><tr><td data-h="Information">Payment history</td><td data-h="Kept for">Until you ask us to delete it, or for as long as the law requires</td></tr><tr><td data-h="Information">Break room chat, in-meeting chat, meeting video and audio</td><td data-h="Kept for">Not stored</td></tr></tbody></table></div><p>When you leave an office, your member details, status and email are deleted. Workload, work records, wallet, backup and chat messages you have already sent may remain. Removing the app does not delete information on our servers.</p><p><b>To delete everything,</b> write to <a href="mailto:hongys.hong@gmail.com">hongys.hong@gmail.com</a>. After confirming it is you, we will delete your account and records from our servers within 30 days and tell you the result. If the law requires us to keep something, we will tell you what and why.</p><h2>5. Companies that process information, and overseas transfers</h2><p>We use the servers of the companies below to provide the Service. Information is sent over the internet, encrypted, while you use the app.</p><div class="tw"><table><thead><tr><th>Company</th><th>What they do and receive</th><th>Country</th><th>Kept for</th></tr></thead><tbody><tr><td data-h="Company">Google LLC (Firebase, Google Cloud)</td><td data-h="What they do and receive">Sign-in, database, file storage and server functions. The server-stored information in section 1, and access logs</td><td data-h="Country">United States (files and server functions). Database: Sydney, Australia</td><td data-h="Kept for">As in section 4</td></tr><tr><td data-h="Company">Stripe</td><td data-h="What they do and receive">Payments. What you enter when paying, and the office ID</td><td data-h="Country">United States and others</td><td data-h="Kept for">Under Stripe’s policy</td></tr><tr><td data-h="Company">GitHub, Inc.</td><td data-h="What they do and receive">GitHub sign-in, pull request lookups, app updates, this website. Account details and IP address</td><td data-h="Country">United States</td><td data-h="Kept for">Under GitHub’s policy</td></tr></tbody></table></div><p>These transfers are needed to provide the Service to you. If you do not want them, you can choose not to sign up or ask us to delete your account, but sign-in and office features will not work. Contact details are in the <a href="https://policies.google.com/privacy?hl=en">Google</a>, <a href="https://stripe.com/privacy">Stripe</a> and <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub</a> policies.</p><h3>Direct connections when you use a feature</h3><div class="tw"><table><thead><tr><th>Feature</th><th>Where it connects and what is sent</th></tr></thead><tbody><tr><td data-h="Feature">Video meetings</td><td data-h="Where it connects and what is sent">Participants connect directly to each other. To set this up, your IP address is sent to the other participants and to Google and Cloudflare connection servers</td></tr><tr><td data-h="Feature">Meeting relay</td><td data-h="Where it connects and what is sent">If the host sets it up, video and audio pass through Metered or Cloudflare relay servers</td></tr><tr><td data-h="Feature">Weather outside the window</td><td data-h="Where it connects and what is sent">The name and coordinates of a city chosen from your time zone are sent to Open-Meteo. If you allow location access on your Mac, coordinates rounded to about 1 km are used instead, and your location is sent to Apple to find the neighborhood name. You can turn this off at any time in your Mac’s System Settings</td></tr><tr><td data-h="Feature">Meeting transcription</td><td data-h="Where it connects and what is sent">Uses speech recognition on your Mac. For languages or devices that cannot do this locally, audio may be sent to Apple</td></tr><tr><td data-h="Feature">Notion, Jira, Figma, Google Calendar</td><td data-h="Where it connects and what is sent">Information is read from these services only if you connect them</td></tr></tbody></table></div><p>Otherwise, we do not give personal information to third parties unless you agree or the law requires it.</p><h2>6. Browser storage on the website and web version</h2><p>This website uses no advertising or tracking cookies. To count daily visitors it stores the date of your last visit in your browser, and it remembers your language. Our server keeps only daily numbers and the names of referring sites.</p><p>The web version uses browser storage to keep you signed in and remember settings. Clearing site data in your browser deletes it, and you will need to sign in to the web version again.</p><h2>7. Your rights</h2><p>At any time you can ask to see, correct or delete your information, ask us to stop processing it, or withdraw consent. Write to <a href="mailto:hongys.hong@gmail.com">hongys.hong@gmail.com</a>. Someone acting for you can also ask, with proof that you have authorized them.</p><p>If the information also concerns other people, we may remove or mask that part. If we cannot do what you ask, we will tell you why.</p><h2>8. Children</h2><p>The Service is not for children under 14. If we learn that we have stored information about a child under 14, we will delete it.</p><h2>9. Security</h2><p>Information is encrypted in transit. Server rules let only people in an office read that office’s information, and the app’s settings file can be read only by your user account on the computer. If we learn of a data breach, we will notify you and the authorities as the law requires.</p><h2>10. Contact and complaints</h2><ul><li>Privacy contact: 홍예성</li><li>Email: <a href="mailto:hongys.hong@gmail.com">hongys.hong@gmail.com</a></li><li>Country of operation: Australia</li></ul><p>If you send us a complaint, we will reply with what we found within 30 days. If that does not resolve it, you can contact the authority where you live, such as the <a href="https://www.oaic.gov.au">OAIC</a> in Australia or the <a href="https://privacy.kisa.or.kr">Privacy Infringement Report Center</a> (118) in Korea.</p><h2>11. Changes to this policy</h2><p>We will post changes on this website 7 days before they take effect. For changes that are important or not in your favor, we will give 30 days’ notice and ask for your consent again where needed.</p></div>
+    </article>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap"><span>My Agent Office</span><a href="index.html"><span class="ko">홈으로</span><span class="en" lang="en">Home</span></a></div>
+</footer>
+
+<script>
+// 제목·설명은 언어를 바꿀 때 같이 (본문은 html[lang] 로 가린다). i18n.js 보다 먼저 있어야 처음 언어도 받는다
+addEventListener('sitelang', function () {
+  var en = window.SITE_LANG === 'en';
+  document.title = (en ? "Privacy Policy" : "개인정보 처리방침") + ' · My Agent Office';
+  document.querySelector('meta[name=description]').content = en ? "My Agent Office privacy policy: what we keep, where, and for how long." : "My Agent Office 개인정보 처리방침. 어떤 정보를 어디에 얼마나 두는지.";
+});
+</script>
+<script src="js/i18n.js"></script>
+<script src="js/hit.js" defer></script>
+<script>
+// 바닥 무늬: 홈과 같은 카펫 (앱 drawCarpet)
+(function () {
+  var PX = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--px')) || 3;
+  var n = 64, c = document.createElement('canvas'); c.width = c.height = n * PX; var g = c.getContext('2d');
+  function r(x, y, w, h, col) { g.fillStyle = col; g.fillRect(x * PX, y * PX, w * PX, h * PX); }
+  var p = ['#5e5347', '#584e42', '#66594c']; r(0, 0, n, n, p[0]); var s = 7;
+  for (var y = 0; y < n; y += 4) for (var x = 0; x < n; x += 4) { s = (s * 1103515245 + 12345) & 0x7fffffff; var v = s % 7; if (v === 0) r(x, y, 4, 4, p[1]); else if (v === 1) r(x + 1, y + 1, 2, 2, p[2]); }
+  document.getElementById('gfloor').style.backgroundImage = 'url(' + c.toDataURL() + ')';
+})();
+</script>
+</body>
+</html>
